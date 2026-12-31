@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d19">
+    <title>THE BRO CODE | 2027 EDITION</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap');
+
+        :root {
+            --bg: #080d19;
+            --panel: #101a2c;
+            --panel2: #14233b;
+            --blue: #38aaff;
+            --cyan: #65e4ff;
+            --gold: #f5c76b;
+            --white: #f2f6ff;
+            --muted: #9aabc5;
+            --border: #263a59;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse at top, #162b4b 0%, transparent 55%),
+                var(--bg);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        button,
+        input,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        #particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 5;
+        }
+
+        .particle {
+            position: absolute;
+            top: -20px;
+            color: var(--cyan);
+            animation: fall linear forwards;
+            opacity: .8;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(540deg);
+                opacity: 0;
+            }
+        }
+
+        .shell {
+            width: min(94%, 720px);
+            min-height: 90vh;
+            margin: 24px auto;
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: rgba(11, 19, 34, .96);
+            box-shadow: 0 20px 80px #0009;
+        }
+
+        .topline {
+            text-align: center;
+            padding: 22px 10px 18px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: var(--cyan);
+        }
+
+        .progress {
+            display: flex;
+            gap: 5px;
+            padding: 0 24px 20px;
+        }
+
+        .progress span {
+            height: 4px;
+            flex: 1;
+            border-radius: 5px;
+            background: #26334a;
+            transition: .4s;
+        }
+
+        .progress span.done {
+            background: var(--blue);
+            box-shadow: 0 0 10px var(--blue);
+        }
+
+        .page {
+            display: none;
+            min-height: 650px;
+            padding: 28px 28px 38px;
+            text-align: center;
+            flex-direction: column;
+            align-items: center;
+            animation: enter .5s ease;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        @keyframes enter {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .kicker {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: var(--cyan);
+            margin-bottom: 20px;
+        }
+
+        h1,
+        h2 {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: clamp(37px, 8vw, 57px);
+            line-height: 1.12;
+            color: var(--white);
+            text-shadow: 0 0 25px #38aaff25;
+        }
+
+        h1 span {
+            color: var(--blue);
+        }
+
+        h2 {
+            font-size: 25px;
+            color: var(--cyan);
+            margin: 14px 0;
+        }
+
+        p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+            margin: 11px 0;
+        }
+
+        .script {
+            font-family: 'Oswald', sans-serif;
+            font-size: 24px;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .hero {
+            width: 100%;
+            min-height: 230px;
+            border-radius: 14px;
+            border: 1px solid #315078;
+            margin: 24px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(135deg, #112746, #080e1d 65%, #123653);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border: 1px solid #38aaff35;
+            border-radius: 50%;
+            box-shadow: 0 0 70px #38aaff20;
+        }
+
+        .hero-icon {
+            font-size: 85px;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px #38aaff60);
+        }
+
+        @keyframes float {
+            50% {
+                transform: translateY(-12px) rotate(3deg);
+            }
+        }
+
+        .btn {
+            border: 1px solid #399be2;
+            background: linear-gradient(135deg, #1685d3, #2354a5);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 7px;
+            margin: 9px 4px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            letter-spacing: 1px;
+            transition: .25s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px #1685d355;
+        }
+
+        .btn.secondary {
+            background: transparent;
+            color: var(--cyan);
+            border-color: var(--border);
+        }
+
+        .btn:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .divider {
+            width: 70%;
+            height: 1px;
+            margin: 22px auto;
+            background: linear-gradient(90deg, transparent, #3977aa, transparent);
+        }
+
+        .card {
+            width: 100%;
+            background: linear-gradient(145deg, #14233b, #0e1829);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 21px;
+            margin: 12px 0;
+            text-align: left;
+        }
+
+        .card.center {
+            text-align: center;
+        }
+
+        .objects {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 13px;
+            width: 100%;
+            margin: 22px 0;
+        }
+
+        .object {
+            min-height: 135px;
+            padding: 20px 8px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #111e32;
+            transition: .3s;
+            cursor: pointer;
+        }
+
+        .object:hover,
+        .object.selected {
+            transform: translateY(-4px);
+            border-color: var(--blue);
+            background: #172e4b;
+            box-shadow: 0 0 20px #38aaff20;
+        }
+
+        .object .emoji {
+            display: block;
+            font-size: 39px;
+            margin-bottom: 13px;
+        }
+
+        .object small,
+        .gift small {
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        #surpriseText {
+            min-height: 65px;
+            color: var(--cyan);
+            font-family: 'Oswald', sans-serif;
+            font-size: 19px;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
+        .counter {
+            color: var(--gold);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            margin: 12px;
+        }
+
+        input,
+        textarea {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            background: #091322;
+            color: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 10px #38aaff20;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .memory-box {
+            width: 100%;
+            padding: 22px;
+            margin: 18px 0;
+            border: 1px solid var(--border);
+            background: #101d30;
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        .memory-box p {
+            font-size: 14px;
+        }
+
+        .letter {
+            width: 100%;
+            text-align: left;
+            padding: 27px 23px;
+            border: 1px solid #41516b;
+            background: linear-gradient(145deg, #18243a, #101a2b);
+            border-radius: 12px;
+            box-shadow: 0 10px 35px #0004;
+            margin: 20px 0;
+        }
+
+        .letter p {
+            font-size: 15px;
+            line-height: 2;
+            color: #c3d0e5;
+        }
+
+        .letter .signature {
+            color: var(--gold);
+            font-family: 'Oswald', sans-serif;
+            font-size: 23px;
+        }
+
+        .gifts {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        .gift {
+            min-height: 135px;
+            padding: 15px 5px;
+            background: #111e32;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .gift span {
+            display: block;
+            font-size: 39px;
+            margin-bottom: 12px;
+        }
+
+        .gift:hover,
+        .gift.selected {
+            background: #1a3451;
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        #giftResult {
+            width: 100%;
+            min-height: 90px;
+            padding: 20px;
+            background: #111e32;
+            border: 1px solid #354a68;
+            border-radius: 10px;
+            color: var(--gold);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        #replyStatus {
+            min-height: 25px;
+            font-size: 12px;
+            color: var(--cyan);
+        }
+
+        .final {
+            width: 100%;
+            padding: 27px 19px;
+            border: 1px solid #b28a48;
+            border-radius: 14px;
+            background:
+                radial-gradient(ellipse at top, #263e60, transparent 75%),
+                #101a2c;
+            box-shadow: 0 0 40px #f5c76b12;
+        }
+
+        .final h1 {
+            color: var(--gold);
+            text-shadow: 0 0 20px #f5c76b35;
+        }
+
+        .final .big-icon {
+            font-size: 65px;
+            margin: 18px;
+            animation: float 3s infinite;
+        }
+
+        .final p {
+            color: #d1dbea;
+        }
+
+        .final h2 {
+            color: var(--gold);
+        }
+
+        .countdown {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 65px;
+            color: var(--gold);
+            text-shadow: 0 0 30px #f5c76b70;
+            margin: 20px;
+        }
+
+        .footer {
+            padding: 22px;
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 9px;
+            letter-spacing: 3px;
+            color: #637995;
+        }
+
+        .music-control {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 20;
+            padding: 12px 18px;
+            background: #13243a;
+            color: var(--cyan);
+            border: 1px solid #345579;
+            border-radius: 30px;
+            font-size: 11px;
+            box-shadow: 0 5px 20px #0006;
+        }
+
+        .music-prompt {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: #050a14dc;
+            backdrop-filter: blur(7px);
+        }
+
+        .prompt-card {
+            width: min(360px, 100%);
+            padding: 30px 24px;
+            text-align: center;
+            background: #111e32;
+            border: 1px solid #3a587d;
+            border-radius: 15px;
+            box-shadow: 0 15px 50px #0009;
+        }
+
+        .prompt-card .icon {
+            font-size: 45px;
+        }
+
+        .prompt-card h2 {
+            color: var(--gold);
+        }
+
+        .prompt-card .btn {
+            width: 100%;
+        }
+
+        #fireworks {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 8;
+            overflow: hidden;
+        }
+
+        .blast {
+            position: absolute;
+            font-size: 22px;
+            animation: blast 2.5s ease-out forwards;
+        }
+
+        @keyframes blast {
+            0% {
+                transform: scale(.2);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(2.5) translateY(-100px);
+                opacity: 0;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .shell {
+                margin: 9px auto;
+            }
+
+            .page {
+                padding: 25px 17px;
+                min-height: 620px;
+            }
+
+            .hero {
+                min-height: 180px;
+            }
+
+            .gifts {
+                gap: 6px;
+            }
+
+            .gift {
+                padding: 13px 2px;
+            }
+
+            .gift small {
+                font-size: 8px;
+            }
+
+            .music-control {
+                right: 10px;
+                bottom: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- OPTIONAL MUSIC PROMPT -->
+    <div class="music-prompt" id="musicPrompt">
+        <div class="prompt-card">
+            <div class="icon">🎧</div>
+            <h2>SET THE MOOD</h2>
+            <p>A little background music for this special mission?</p>
+            <button class="btn" onclick="acceptMusic()">YES, LET'S GO ♫</button>
+            <button class="btn secondary" onclick="dismissMusic()">MAYBE LATER</button>
+        </div>
+    </div>
+
+    <audio id="backgroundMusic" loop preload="none">
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="music-control" id="musicButton" onclick="toggleMusic()">
+        ♫ MUSIC: OFF
+    </button>
+
+    <div id="particles"></div>
+    <div id="fireworks"></div>
+
+    <div class="shell">
+
+        <div class="topline">◆ THE BRO CODE · EST. FRIENDSHIP ◆</div>
+
+        <div class="progress" id="progress">
+            <span class="done"></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+        </div>
+
+        <!-- PAGE 1: THE INVITATION -->
+        <section class="page active">
+
+            <div class="kicker">CLASSIFIED FRIENDSHIP MISSION</div>
+
+            <div class="script">Attention, legend!</div>
+
+            <h1>THIS ONE<br>IS <span>FOR YOU.</span></h1>
+
+            <div class="hero">
+                <span class="hero-icon">🏆</span>
+            </div>
+
+            <p>Hey, legend! What's up? 😎</p>
+
+            <p>
+                You have officially been selected for a highly
+                confidential mission.
+
+                Your mission includes some memories,
+                unexpected surprises, a little roasting,
+                and a message you probably weren't expecting.
+            </p>
+
+            <div class="divider"></div>
+
+            <p>WARNING: Excessive smiling may occur. 😂</p>
+
+            <button class="btn" onclick="next()">
+                ACCEPT THE MISSION →
+            </button>
+
+        </section>
+
+        <!-- PAGE 2: LITTLE DISCOVERIES -->
+        <section class="page">
+
+            <div class="kicker">MISSION 01 · UNLOCK THE SECRETS</div>
+
+            <h1>CHOOSE YOUR<br><span>LOADOUT.</span></h1>
+
+            <p>
+                Four objects. Four hidden messages.
+                Unlock every achievement to proceed.
+            </p>
+
+            <div class="objects">
+
+                <div class="object" onclick="reveal(0,this)">
+                    <span class="emoji">🎮</span>
+                    <small>THE GAMER</small>
+                </div>
+
+                <div class="object" onclick="reveal(1,this)">
+                    <span class="emoji">🏆</span>
+                    <small>THE CHAMPION</small>
+                </div>
+
+                <div class="object" onclick="reveal(2,this)">
+                    <span class="emoji">🚀</span>
+                    <small>THE DREAMER</small>
+                </div>
+
+                <div class="object" onclick="reveal(3,this)">
+                    <span class="emoji">🤝</span>
+                    <small>THE BRO</small>
+                </div>
+
+            </div>
+
+            <div id="surpriseText">
+                Select an object to unlock its secret...
+            </div>
+
+            <div class="counter" id="objectCount">
+                0 / 4 ACHIEVEMENTS UNLOCKED
+            </div>
+
+            <button class="btn" id="objectNext" disabled onclick="next()">
+                MISSION COMPLETE →
+            </button>
+
+        </section>
+
+        <!-- PAGE 3: MEMORY VAULT -->
+        <section class="page">
+
+            <div class="kicker">MISSION 02 · MEMORY VAULT</div>
+
+            <h1>THE GOOD OLD<br><span>DAYS.</span></h1>
+
+            <p>
+                Some moments are too legendary to be forgotten.
+            </p>
+
+            <div class="hero">
+                <span class="hero-icon">🤝</span>
+            </div>
+
+            <div class="card">
+                <h2>THE BROTHERHOOD RULE</h2>
+
+                <p>
+                    Real friendship isn't about talking every second.
+                    It's about being able to start a conversation
+                    after ages and still feel like nothing changed.
+                </p>
+
+                <p>
+                    The random jokes, unnecessary arguments,
+                    unexpected laughter and those moments
+                    that make absolutely no sense to anyone else.
+                </p>
+
+                <p>
+                    That's what makes friendship legendary.
+                </p>
+            </div>
+
+            <div class="card">
+                <h2>ONE QUESTION, BRO...</h2>
+                <p>
+                    Remember that one absolutely ridiculous moment
+                    when we couldn't stop laughing? 😂
+                </p>
+                <p>
+                    I hope we collect many more memories like that.
+                </p>
+            </div>
+
+            <div class="memory-box">
+                <h2>ADD TO THE MEMORY VAULT 🗃️</h2>
+
+                <p>
+                    Your turn! Share one of your favourite
+                    memories with me. It can be funny,
+                    random or unforgettable.
+                </p>
+
+                <input type="text" id="memoryName" placeholder="Your name..." maxlength="100">
+
+                <textarea id="memory" placeholder="Remember that time when..." maxlength="3000"></textarea>
+
+                <p>You can skip this if you want. No pressure. 🤝</p>
+            </div>
+
+            <button class="btn" onclick="next()">
+                NEXT MISSION →
+            </button>
+
+        </section>
+
+        <!-- PAGE 4: THE LETTER -->
+        <section class="page">
+
+            <div class="kicker">MISSION 03 · MESSAGE FROM THE HEART</div>
+
+            <h1>NO JOKES.<br><span>JUST RESPECT.</span></h1>
+
+            <div class="hero">
+                <span class="hero-icon">🤝</span>
+            </div>
+
+            <div class="letter">
+
+                <p>Dear bro,</p>
+
+                <p>
+                    You know, not everyone who enters our lives
+                    becomes someone worth remembering.
+                </p>
+
+                <p>
+                    Some people make ordinary days memorable.
+                    Some turn boring conversations into hilarious
+                    stories, and some simply make life a little
+                    more enjoyable.
+                </p>
+
+                <p>
+                    And you're definitely one of those people.
+                </p>
+
+                <p>
+                    I may not say it regularly, and I might spend
+                    more time roasting you than appreciating you,
+                    but that doesn't mean your friendship
+                    isn't important.
+                </p>
+
+                <p>
+                    Thanks for the laughs, the conversations,
+                    the memories and all the random nonsense.
+                </p>
+
+                <p>
+                    Whatever life brings next, I hope you keep
+                    chasing your dreams, working on yourself
+                    and becoming the best version of yourself.
+                </p>
+
+                <p>
+                    Stay real. Stay strong. Keep being you.
+                </p>
+
+                <p>With respect and a little bit of roasting,</p>
+
+                <p class="signature">Your Partner in Crime. 🤜🤛</p>
+
+            </div>
+
+            <div class="card center">
+                <h2>YOUR TURN, BRO! 💬</h2>
+
+                <p>
+                    Before the final surprise, leave a little
+                    message for me. Even a funny reply counts!
+                </p>
+
+                <form id="friendMessageForm">
+
+                    <input type="text" id="friendName" placeholder="Your name..." maxlength="100">
+
+                    <textarea id="friendMessage" placeholder="Write your message here..." maxlength="3000"></textarea>
+
+                    <button class="btn" type="submit" id="sendMessageButton">
+                        SEND MESSAGE ♡
+                    </button>
+
+                    <p id="replyStatus" role="status" aria-live="polite"></p>
+
+                </form>
+            </div>
+
+            <button class="btn" id="continueButton" onclick="sendAnswersAndContinue()">
+                ONE MORE SURPRISE →
+            </button>
+
+        </section>
+
+        <!-- PAGE 5: THE GIFT COLLECTION -->
+        <section class="page">
+
+            <div class="kicker">MISSION 04 · THE SURPRISE COLLECTION</div>
+
+            <h1>CHOOSE YOUR<br><span>REWARD.</span></h1>
+
+            <p>
+                Three legendary rewards.
+                One choice. Pick your favourite!
+            </p>
+
+            <div class="gifts">
+
+                <div class="gift" onclick="chooseGift(0,this)">
+                    <span>🎁</span>
+                    <small>MYSTERY BOX</small>
+                </div>
+
+                <div class="gift" onclick="chooseGift(1,this)">
+                    <span>🏆</span>
+                    <small>CHAMPION BOX</small>
+                </div>
+
+                <div class="gift" onclick="chooseGift(2,this)">
+                    <span>📜</span>
+                    <small>SECRET NOTE</small>
+                </div>
+
+            </div>
+
+            <div id="giftResult">
+                Your reward is waiting to be unlocked...
+            </div>
+
+            <button class="btn" id="giftNext" disabled onclick="next()">
+                CLAIM YOUR REWARD →
+            </button>
+
+        </section>
+
+        <!-- PAGE 6: COUNTDOWN -->
+        <section class="page">
+
+            <div class="kicker">MISSION 05 · FINAL COUNTDOWN</div>
+
+            <div class="hero">
+                <span class="hero-icon">🚀</span>
+            </div>
+
+            <div class="script">Almost there, legend...</div>
+
+            <h1>THE FINAL<br><span>REVEAL.</span></h1>
+
+            <p>
+                We could have just exchanged a normal
+                New Year message.
+            </p>
+
+            <p>
+                A simple "Happy New Year, bro!" and that
+                would have been enough.
+            </p>
+
+            <p>
+                But some friendships deserve a little
+                extra effort.
+            </p>
+
+            <h2>And this is one of them. 🤜🤛</h2>
+
+            <div class="divider"></div>
+
+            <p>
+                Ready for the final mission?
+                No turning back now! 😂
+            </p>
+
+            <div id="countdown" class="countdown"></div>
+
+            <button class="btn" id="revealButton" onclick="startReveal(this)">
+                UNLOCK THE FINAL REVEAL ✨
+            </button>
+
+        </section>
+
+        <!-- PAGE 7: NEW YEAR REVEAL -->
+        <section class="page">
+
+            <div class="kicker">MISSION COMPLETED · LEGEND STATUS CONFIRMED</div>
+
+            <div class="final">
+
+                <div class="big-icon">🎊</div>
+
+                <div class="script">A new chapter begins...</div>
+
+                <h1>HAPPY NEW YEAR</h1>
+                <h1>2027! <span>✨</span></h1>
+
+                <div class="divider"></div>
+
+                <h2>TO AN ABSOLUTE LEGEND! 🏆</h2>
+
+                <p>
+                    Surprise, bro! After all those missions,
+                    hidden messages and mysterious rewards,
+                    this was what I really wanted to tell you.
+                </p>
+
+                <div class="divider"></div>
+
+                <h2>YOUR 2027 MISSION OBJECTIVES</h2>
+
+                <p>
+                    May this year bring you bigger opportunities,
+                    exciting adventures and achievements
+                    worth celebrating.
+                </p>
+
+                <p>
+                    May you find the courage to chase your dreams,
+                    the strength to overcome challenges
+                    and the wisdom to enjoy every little victory.
+                </p>
+
+                <p>
+                    May your hard work pay off,
+                    your confidence keep growing
+                    and your happiness never run out.
+                </p>
+
+                <div class="divider"></div>
+
+                <h2>ONE LAST THING, BRO...</h2>
+
+                <p>
+                    I hope we make more ridiculous memories,
+                    have countless random conversations,
+                    laugh at the stupidest jokes
+                    and continue roasting each other
+                    for a very, very long time. 😂
+                </p>
+
+                <p>
+                    Thanks for being a genuinely awesome friend.
+                    Here's to more adventures and unforgettable moments!
+                </p>
+
+                <div class="divider"></div>
+
+                <h1>CHEERS TO 2027! </h1>
+
+                <div class="script">Stay legendary, bro.</div>
+
+                <p>🤜🤛 Friendship level: UNBREAKABLE</p>
+
+            </div>
+
+            <button class="btn" onclick="location.reload()">
+                ↻ REPLAY THE MISSION
+            </button>
+
+        </section>
+
+        <div class="footer">
+            BUILT WITH RESPECT · POWERED BY FRIENDSHIP
+        </div>
+
+    </div>
+
+    <script>
+
+        // ==========================================
+        // FORM SUBMISSION SETTINGS
+        // ==========================================
+
+        // Your original Formspree endpoint is retained.
+
+        const FORMSPREE_ENDPOINT =
+            'https://formspree.io/f/xbgybdaq';
+
+        const friendMessageForm =
+            document.getElementById('friendMessageForm');
+
+        const replyStatus =
+            document.getElementById('replyStatus');
+
+        const sendMessageButton =
+            document.getElementById('sendMessageButton');
+
+        const continueButton =
+            document.getElementById('continueButton');
+
+        let submissionSent = false;
+        let isSending = false;
+
+
+        // ==========================================
+        // FORM DATA COLLECTION
+        // ==========================================
+
+        function hasAnswers() {
+
+            const memoryName =
+                document.getElementById('memoryName').value.trim();
+
+            const memory =
+                document.getElementById('memory').value.trim();
+
+            const friendName =
+                document.getElementById('friendName').value.trim();
+
+            const message =
+                document.getElementById('friendMessage').value.trim();
+
+            return Boolean(
+                memoryName || memory || friendName || message
+            );
+        }
+
+
+        async function sendAnswers(advanceAfter = false) {
+
+            if (submissionSent) {
+
+                if (advanceAfter) next();
+
+                return;
+            }
+
+            if (!hasAnswers()) {
+
+                replyStatus.textContent =
+                    'No worries! You can continue without sending anything.';
+
+                if (advanceAfter) next();
+
+                return;
+            }
+
+            if (isSending) return;
+
+            isSending = true;
+
+            sendMessageButton.disabled = true;
+            continueButton.disabled = true;
+
+            sendMessageButton.textContent = 'SENDING...';
+
+            replyStatus.textContent =
+                'Sending your memories and message together...';
+
+            const memoryName =
+                document.getElementById('memoryName').value.trim();
+
+            const memory =
+                document.getElementById('memory').value.trim();
+
+            const friendName =
+                document.getElementById('friendName').value.trim();
+
+            const message =
+                document.getElementById('friendMessage').value.trim();
+
+            const finalName =
+                memoryName || friendName || 'Name not provided';
+
+            const formData = new FormData();
+
+            formData.append('name', finalName);
+            formData.append('memory', memory || 'Not provided');
+            formData.append('message', message || 'Not provided');
+
+            try {
+
+                const response = await fetch(FORMSPREE_ENDPOINT, {
+
+                    method: 'POST',
+
+                    body: formData,
+
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+
+                });
+
+                if (!response.ok) {
+                    throw new Error('Submission failed');
+                }
+
+                submissionSent = true;
+
+                replyStatus.textContent =
+                    'Message successfully delivered! Thank you, bro! 🤝';
+
+                sendMessageButton.textContent = 'MESSAGE SENT ✓';
+
+                // Clear fields only after successful delivery.
+
+                document.getElementById('memoryName').value = '';
+                document.getElementById('memory').value = '';
+                document.getElementById('friendName').value = '';
+                document.getElementById('friendMessage').value = '';
+
+                if (advanceAfter) {
+
+                    setTimeout(() => {
+                        next();
+                    }, 800);
+
+                }
+
+            } catch (error) {
+
+                replyStatus.textContent =
+                    'Could not send the message. Please try again.';
+
+                sendMessageButton.disabled = false;
+
+                sendMessageButton.textContent = 'TRY AGAIN';
+
+            } finally {
+
+                isSending = false;
+
+                continueButton.disabled = false;
+
+            }
+
+        }
+
+
+        // Send button
+
+        friendMessageForm.addEventListener('submit', function (event) {
+
+            event.preventDefault();
+
+            sendAnswers(false);
+
+        });
+
+
+        // Continue button
+
+        function sendAnswersAndContinue() {
+
+            sendAnswers(true);
+
+        }
+
+
+        // ==========================================
+        // PAGE NAVIGATION
+        // ==========================================
+
+        let current = 0;
+
+        const pages = document.querySelectorAll('.page');
+
+        function next() {
+
+            if (current >= 6) return;
+
+            pages[current].classList.remove('active');
+
+            current++;
+
+            pages[current].classList.add('active');
+
+            document.querySelectorAll('.progress span')
+                .forEach((element, index) => {
+
+                    element.classList.toggle('done', index <= current);
+
+                });
+
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+
+            if (current === 6) {
+
+                particles(100);
+
+                fireworks(35);
+
+            }
+
+        }
+
+
+        // ==========================================
+        // MUSIC CONTROLS
+        // ==========================================
+
+        const backgroundMusic =
+            document.getElementById('backgroundMusic');
+
+        const musicButton =
+            document.getElementById('musicButton');
+
+        const musicPrompt =
+            document.getElementById('musicPrompt');
+
+        backgroundMusic.volume = 0.25;
+
+        function startMusic() {
+
+            backgroundMusic.play().then(() => {
+
+                musicButton.textContent = '♫ MUSIC: ON';
+
+            }).catch(() => {
+
+                musicButton.textContent = '♫ MUSIC: OFF';
+
+            });
+
+        }
+
+        function toggleMusic() {
+
+            if (backgroundMusic.paused) {
+
+                startMusic();
+
+            } else {
+
+                backgroundMusic.pause();
+
+                musicButton.textContent = '♫ MUSIC: OFF';
+
+            }
+
+        }
+
+        function closeMusicPrompt() {
+
+            musicPrompt.style.display = 'none';
+
+        }
+
+        function acceptMusic() {
+
+            startMusic();
+
+            closeMusicPrompt();
+
+        }
+
+        function dismissMusic() {
+
+            closeMusicPrompt();
+
+        }
+
+
+        // ==========================================
+        // INTERACTIVE OBJECTS
+        // ==========================================
+
+        const messages = [
+
+            "🎮 Achievement unlocked: Keep enjoying the game of life. Never stop learning and improving!",
+
+            "🏆 Remember, success isn't just about winning. It's about getting back up and trying again.",
+
+            "🚀 Dream big, work hard and don't let anyone convince you that your goals are impossible.",
+
+            "🤝 Real friendship is rare. Never take the people who genuinely stand by you for granted."
+
+        ];
+
+        let discovered = new Set();
+
+        function reveal(index, element) {
+
+            if (discovered.has(index)) return;
+
+            discovered.add(index);
+
+            element.classList.add('selected');
+
+            element.querySelector('small').textContent =
+                'UNLOCKED ✓';
+
+            document.getElementById('surpriseText')
+                .textContent = messages[index];
+
+            document.getElementById('objectCount')
+                .textContent =
+                discovered.size + ' / 4 ACHIEVEMENTS UNLOCKED';
+
+            if (discovered.size === 4) {
+
+                document.getElementById('objectNext').disabled = false;
+
+            }
+
+        }
+
+
+        // ==========================================
+        // GIFT SELECTION
+        // ==========================================
+
+        const gifts = [
+
+            "🎁 MYSTERY BOX UNLOCKED! Your reward is a reminder that the best things in life are often unexpected. Keep looking forward to new adventures!",
+
+            "🏆 CHAMPION BOX UNLOCKED! May you achieve your goals, break your limits and collect victories worth remembering. Your next level awaits!",
+
+            "📜 SECRET NOTE UNLOCKED! Just remember that someone genuinely appreciates having you as a friend. Stay real, stay awesome, bro!"
+
+        ];
+
+        let selectedGift = false;
+
+        function chooseGift(index, element) {
+
+            document.querySelectorAll('.gift').forEach(gift => {
+
+                gift.classList.remove('selected');
+
+            });
+
+            element.classList.add('selected');
+
+            document.getElementById('giftResult')
+                .textContent = gifts[index];
+
+            selectedGift = true;
+
+            document.getElementById('giftNext').disabled = false;
+
+        }
+
+
+        // ==========================================
+        // FALLING PARTICLES
+        // ==========================================
+
+        function particles(amount) {
+
+            const area = document.getElementById('particles');
+
+            const symbols = ['✦', '★', '⚡', '✧', '◆'];
+
+            for (let i = 0; i < amount; i++) {
+
+                const particle = document.createElement('div');
+
+                particle.className = 'particle';
+
+                particle.textContent =
+                    symbols[Math.floor(Math.random() * symbols.length)];
+
+                particle.style.left = Math.random() * 100 + '%';
+
+                particle.style.fontSize =
+                    (10 + Math.random() * 18) + 'px';
+
+                particle.style.animationDuration =
+                    (3 + Math.random() * 5) + 's';
+
+                area.appendChild(particle);
+
+                setTimeout(() => particle.remove(), 8500);
+
+            }
+
+        }
+
+
+        // ==========================================
+        // FIREWORKS
+        // ==========================================
+
+        function fireworks(amount) {
+
+            const area = document.getElementById('fireworks');
+
+            const symbols = ['✨', '🎆', '⭐', '💥'];
+
+            for (let i = 0; i < amount; i++) {
+
+                setTimeout(() => {
+
+                    const blast = document.createElement('div');
+
+                    blast.className = 'blast';
+
+                    blast.textContent =
+                        symbols[Math.floor(Math.random() * symbols.length)];
+
+                    blast.style.left = Math.random() * 100 + '%';
+
+                    blast.style.top = (15 + Math.random() * 65) + '%';
+
+                    area.appendChild(blast);
+
+                    setTimeout(() => blast.remove(), 2600);
+
+                }, i * 65);
+
+            }
+
+        }
+
+
+        // ==========================================
+        // FINAL COUNTDOWN
+        // ==========================================
+
+        let revealing = false;
+
+        function startReveal(button) {
+
+            if (revealing) return;
+
+            revealing = true;
+
+            button.disabled = true;
+
+            button.textContent = 'PREPARING YOUR SURPRISE...';
+
+            let number = 3;
+
+            const countdown =
+                document.getElementById('countdown');
+
+            countdown.textContent = number;
+
+            const timer = setInterval(() => {
+
+                number--;
+
+                if (number > 0) {
+
+                    countdown.textContent = number;
+
+                } else {
+
+                    clearInterval(timer);
+
+                    countdown.textContent = 'GO!';
+
+                    next();
+
+                    fireworks(55);
+
+                    particles(100);
+
+                }
+
+            }, 1000);
+
+        }
+
+    </script>
+
+</body>
+
+</html>
